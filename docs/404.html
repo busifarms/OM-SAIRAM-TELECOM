@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting… — OM SAIRAM TELECOM</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var isGh = window.location.hostname.endsWith('.github.io');
+        var seg = path.split('/').filter(Boolean);
+        var projectTarget = isGh && seg.length > 0 ? '/' + seg[0] + '/' : '/';
+        var key = 'ost_404_hop';
+        var hop = null;
+        try { hop = sessionStorage.getItem(key); } catch (e) {}
+
+        if (hop === null && path !== projectTarget) {
+          try { sessionStorage.setItem(key, 'project'); } catch (e) {}
+          window.location.replace(projectTarget);
+          return;
+        }
+        if (hop !== 'root' && path !== '/') {
+          try { sessionStorage.setItem(key, 'root'); } catch (e) {}
+          window.location.replace('/');
+          return;
+        }
+        try { sessionStorage.removeItem(key); } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body style="background:#060A13;color:#F1F5F9;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:1.5rem">
+    <div>
+      <h1 style="margin:0 0 .5rem;font-size:1.5rem">OM SAIRAM TELECOM</h1>
+      <p style="margin:0 0 1rem;color:#94A3B8">Page not found. Return to the main store page.</p>
+      <a href="./" style="display:inline-block;padding:.75rem 1.25rem;border-radius:.75rem;background:#0EA5E9;color:#060A13;font-weight:600;text-decoration:none">Go to Home</a>
+    </div>
+  </body>
+</html>
